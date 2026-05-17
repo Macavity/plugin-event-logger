@@ -1,0 +1,25 @@
+{
+  "name": "event-logger",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Standalone Grove plugin that logs every catalog event to the renderer console.",
+  "main": "dist/main.js",
+  "license": "MIT",
+  "author": "Alexander Pape",
+  "grove": {
+    "apiVersion": 1
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "validate": "node scripts/validate-manifest.mjs",
+    "clean": "rm -rf dist"
+  },
+  "devDependencies": {
+    "@grove-notes/manifest-schema": "^0.1.0",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "typescript": "^5.9.3"
+  }
+}

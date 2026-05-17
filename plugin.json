@@ -1,0 +1,18 @@
+{
+  "$schema": "https://unpkg.com/@grove-notes/manifest-schema@0/schemas/plugin.schema.json",
+  "id": "event-logger",
+  "name": {
+    "default": "Event Logger"
+  },
+  "description": {
+    "default": "Logs every Grove catalog event to the renderer console. Useful as a smoke test that the bus and plugin host are wired up correctly."
+  },
+  "version": "0.1.0",
+  "author": "Alexander Pape",
+  "authorUrl": "https://github.com/Macavity",
+  "minGroveVersion": "1.0.0",
+  "license": "MIT",
+  "keywords": ["debug", "events", "logging", "reference"],
+  "entry": "dist/main.js",
+  "frontends": ["all"]
+}
