@@ -5,7 +5,7 @@
     "default": "Event Logger"
   },
   "description": {
-    "default": "Logs every Grove catalog event to the renderer console. Useful as a smoke test that the bus and plugin host are wired up correctly."
+    "default": "Logs every catalog event to the renderer console. Useful as a smoke test that the bus and plugin host are wired up correctly."
   },
   "version": "0.1.0",
   "author": "Alexander Pape",

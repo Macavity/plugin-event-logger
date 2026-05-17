@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Standalone Grove plugin that logs every catalog event to the renderer console.",
+  "description": "Reference plugin that logs every catalog event to the renderer console.",
   "main": "dist/main.js",
   "license": "MIT",
   "author": "Alexander Pape",

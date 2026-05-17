@@ -1,15 +1,13 @@
 #!/usr/bin/env node
 /**
  * Validates plugin.json against the JSON Schema shipped by
- * @grove-notes/manifest-schema. This mirrors the official IDE / CI path
- * described in that package's README (`$schema` reference + ajv).
+ * @grove-notes/manifest-schema (the `$schema` + ajv path described in
+ * that package's README).
  *
  * The package also exports `parsePluginManifest` from its compiled ESM
  * dist, but as of 0.1.0 that build emits extensionless relative imports
  * (`from './common'` instead of `from './common.js'`) which Node's strict
- * ESM resolver rejects. Filed upstream — using the JSON Schema in the
- * meantime keeps this script honest about what plugin authors will
- * actually be able to do.
+ * ESM resolver rejects — see README "Findings".
  */
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
