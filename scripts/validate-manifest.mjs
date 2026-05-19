@@ -1,42 +1,29 @@
 #!/usr/bin/env node
 /**
- * Validates plugin.json against the JSON Schema shipped by
- * @grove-notes/manifest-schema (the `$schema` + ajv path described in
- * that package's README).
- *
- * The package also exports `parsePluginManifest` from its compiled ESM
- * dist, but as of 0.1.0 that build emits extensionless relative imports
- * (`from './common'` instead of `from './common.js'`) which Node's strict
- * ESM resolver rejects — see README "Findings".
+ * Validates `plugin.json` against the published Valibot validator in
+ * `@grove-notes/manifest-schema`. Uses `safeParsePluginManifest` so
+ * issues are pretty-printed instead of thrown.
  */
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
-import Ajv from 'ajv';
-import addFormats from 'ajv-formats';
+import { safeParsePluginManifest } from '@grove-notes/manifest-schema';
 
-const here = dirname(fileURLToPath(import.meta.url));
-const root = resolve(here, '..');
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const manifestPath = resolve(root, 'plugin.json');
-const schemaPath = resolve(
-  root,
-  'node_modules/@grove-notes/manifest-schema/schemas/plugin.schema.json',
-);
-
 const manifest = JSON.parse(readFileSync(manifestPath, 'utf-8'));
-const schema = JSON.parse(readFileSync(schemaPath, 'utf-8'));
 
-const ajv = new Ajv({ allErrors: true, strict: false });
-addFormats(ajv);
-const validate = ajv.compile(schema);
+const result = safeParsePluginManifest(manifest);
 
-if (!validate(manifest)) {
-  const errors = validate.errors ?? [];
-  console.error(`plugin.json is invalid (${errors.length} issue${errors.length === 1 ? '' : 's'}):`);
-  for (const err of errors) {
-    console.error(`  - ${err.instancePath || '<root>'} ${err.message}`);
+if (!result.success) {
+  const count = result.issues.length;
+  console.error(`plugin.json is invalid (${count} issue${count === 1 ? '' : 's'}):`);
+  for (const issue of result.issues) {
+    const path = issue.path?.map((p) => p.key).join('.') ?? '<root>';
+    console.error(`  - ${path}: ${issue.message}`);
   }
   process.exit(1);
 }
 
-console.log(`plugin.json valid — id="${manifest.id}" v${manifest.version}`);
+const { id, version } = result.output;
+console.log(`plugin.json valid — id="${id}" v${version}`);

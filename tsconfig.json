@@ -17,11 +17,7 @@
     "declaration": false,
     "sourceMap": true,
     "isolatedModules": true,
-    "verbatimModuleSyntax": true,
-    "baseUrl": ".",
-    "paths": {
-      "@grove/plugin-api": ["./vendor/grove-plugin-api/index.ts"]
-    }
+    "verbatimModuleSyntax": true
   },
   "include": ["src/**/*.ts"]
 }
