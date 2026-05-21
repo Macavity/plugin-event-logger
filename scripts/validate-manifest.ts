@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 /**
  * Validates `plugin.json` against the published Valibot validator in
  * `@grove-notes/manifest-schema`. Uses `safeParsePluginManifest` so
@@ -11,7 +10,7 @@ import { safeParsePluginManifest } from '@grove-notes/manifest-schema';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const manifestPath = resolve(root, 'plugin.json');
-const manifest = JSON.parse(readFileSync(manifestPath, 'utf-8'));
+const manifest = JSON.parse(readFileSync(manifestPath, 'utf-8')) as unknown;
 
 const result = safeParsePluginManifest(manifest);
 
