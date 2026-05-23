@@ -3,3 +3,6 @@ dist/
 src/generated/
 *.log
 .DS_Store
+
+# Release artifact — built by `bun run build:zip`, uploaded to GitHub releases.
+package.zip

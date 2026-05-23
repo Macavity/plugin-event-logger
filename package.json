@@ -12,11 +12,13 @@
   },
   "scripts": {
     "gen:events": "bun run scripts/gen-events.ts",
-    "build": "bun run gen:events && tsc -p tsconfig.json --noEmit && bun build src/main.ts --outdir dist --target=browser --format=esm --external=@grove-notes/plugin-sdk --sourcemap=external",
+    "build": "bun run scripts/build.ts",
+    "build:zip": "bun run scripts/build-zip.ts",
     "typecheck": "bun run gen:events && tsc -p tsconfig.json --noEmit",
     "validate": "bun run scripts/validate-manifest.ts",
     "install:plugin": "bun run scripts/install.ts",
-    "clean": "rm -rf dist src/generated"
+    "version:bump": "bun run scripts/update-version.ts",
+    "clean": "rm -rf dist src/generated package.zip"
   },
   "devDependencies": {
     "@grove-notes/manifest-schema": "^0.1.1",

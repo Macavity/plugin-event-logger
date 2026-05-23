@@ -13,6 +13,6 @@
   "minGroveVersion": "1.0.0",
   "license": "MIT",
   "keywords": ["debug", "events", "logging", "reference"],
-  "entry": "dist/main.js",
+  "entry": "main.js",
   "frontends": ["all"]
 }

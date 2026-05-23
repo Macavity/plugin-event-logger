@@ -34,14 +34,19 @@ interface CliArgs {
 interface PluginManifest {
   id: string;
   name?: { default?: string } | string;
-  entry?: string;
 }
 
 const here = dirname(fileURLToPath(import.meta.url));
-const pluginRoot = resolve(here, '..');
+// Symlink only `dist/` — the dev repo root has node_modules, scripts,
+// package.json, etc. that the host would otherwise serve via its static
+// plugin mount as application/octet-stream. dist/ also contains the
+// built plugin.json copy that the loader reads.
+const pluginRoot = resolve(here, '..', 'dist');
 
+// Read plugin.json from the repo root for id/name lookup — dist/ may not
+// exist yet on a fresh clone, and the source manifest is authoritative.
 const manifest = JSON.parse(
-  readFileSync(join(pluginRoot, 'plugin.json'), 'utf-8'),
+  readFileSync(resolve(here, '..', 'plugin.json'), 'utf-8'),
 ) as PluginManifest;
 const pluginId = manifest.id;
 const pluginName =
@@ -159,6 +164,12 @@ function confirmOverwrite(target: string): boolean {
 }
 
 const args = parseArgs(process.argv);
+
+if (!existsSync(pluginRoot)) {
+  console.error('dist/ does not exist. Run `bun run build` first.');
+  process.exit(1);
+}
+
 const workspaces = args.api
   ? await readWorkspacesFromApi(args.api)
   : readWorkspacesFromFile();
@@ -207,11 +218,5 @@ symlinkSync(pluginRoot, target, 'dir');
 
 console.log(`\nLinked: ${target}`);
 console.log(`     →  ${pluginRoot}`);
-
-if (!existsSync(join(pluginRoot, manifest.entry ?? 'dist/main.js'))) {
-  console.log(
-    `\nNote: ${manifest.entry ?? 'dist/main.js'} is missing — run \`bun run build\` so the host can load the plugin.`,
-  );
-}
 
 console.log(`\nReopen "${chosen.name}" in Grove to activate ${pluginName}.`);
